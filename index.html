@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modélisation et Animation 3D d’un Coffee Shop Rétro-Moderne</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="deck-stage">
+    <div class="slides-wrapper" id="slidesWrapper">
+
+      <!-- SLIDE 1 : PAGE DE TITRE -->
+      <section class="slide slide--dark active" data-title="Page de titre">
+        <div class="slide-body">
+          <div class="hero-layout">
+            <div>
+              <span class="hero-badge">Évaluation Mini-Projet Blender 3D</span>
+              <h1 class="hero-title">Modélisation et Animation 3D d’un <span>Coffee Shop</span> Rétro-Moderne</h1>
+              <p class="hero-subtitle">De la conception architecturale au rendu cinématique sous Cycles</p>
+              <div class="hero-meta">
+                <div><strong>Présenté par :</strong> Dareen Mrabti</div>
+                <div><strong>Encadré par :</strong> Ahmed Zaghdoud</div>
+                <div><strong>Année universitaire :</strong> 2026-2027</div>
+              </div>
+            </div>
+            <div class="hero-image">
+              <img src="images/slide1-hero.jpg" alt="Rendu global chaleureux du Coffee Shop Rétro-Moderne" />
+            </div>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>Soutenance Orale • Blender 3D</span>
+          <span>01 / 12</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 2 : SOMMAIRE -->
+      <section class="slide" data-title="Sommaire">
+        <header class="slide-header">
+          <div>
+            <div class="slide-kicker">Plan de présentation</div>
+            <h2 class="slide-title">Sommaire</h2>
+          </div>
+          <span class="slide-num">02 / 12</span>
+        </header>
+        <div class="slide-body">
+          <div class="sommaire-grid">
+            <div class="sommaire-card" onclick="goToSlide(2)">
+              <div class="sommaire-num">01</div>
+              <div>
+                <h3>Concept &amp; Références</h3>
+                <p>Direction artistique, ambiance café parisien nostalgique, nuancier et moodboard rétro.</p>
+              </div>
+            </div>
+            <div class="sommaire-card" onclick="goToSlide(3)">
+              <div class="sommaire-num">02</div>
+              <div>
+                <h3>Modélisation &amp; Textures</h3>
+                <p>Architecture, mobilier sur mesure, modificateurs clés, détails et shaders Principled BSDF.</p>
+              </div>
+            </div>
+            <div class="sommaire-card" onclick="goToSlide(6)">
+              <div class="sommaire-num">03</div>
+              <div>
+                <h3>Éclairage &amp; Animation</h3>
+                <p>Comparatif avant/après Cycles, trajectoire caméra Bézier, mouvements subtils et Graph Editor.</p>
+              </div>
+            </div>
+            <div class="sommaire-card" onclick="goToSlide(8)">
+              <div class="sommaire-num">04</div>
+              <div>
+                <h3>Démonstration &amp; Bilan</h3>
+                <p>Vidéo finale 1080p, défis techniques résolus, compétences acquises et perspectives.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>Coffee Shop Rétro-Moderne</span>
+          <span>Sommaire</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 3 : CONCEPT & DIRECTION ARTISTIQUE -->
+      <section class="slide" data-title="Concept & Direction Artistique">
+        <header class="slide-header">
+          <div>
+            <div class="slide-kicker">01 • Concept &amp; Références</div>
+            <h2 class="slide-title">Concept &amp; Direction Artistique</h2>
+          </div>
+          <span class="slide-num">03 / 12</span>
+        </header>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div>
+              <ul class="clean-list">
+                <li><strong>Ambiance :</strong> café parisien nostalgique réinterprété dans un style rétro-moderne chaleureux.</li>
+                <li><strong>Mobilier clé :</strong> tables en <strong>damier</strong> graphique, assises en <strong>rotin</strong> tressé et <strong>suspensions coniques</strong>.</li>
+                <li><strong>Intention visuelle :</strong> lumière dorée de fin d’après-midi et matériaux tactiles authentiques.</li>
+              </ul>
+
+              <div class="swatches">
+                <div class="swatch">
+                  <div class="swatch-color" style="background:#8c2d38;"></div>
+                  <div class="swatch-name">Bordeaux</div>
+                  <div class="swatch-hex">#8C2D38</div>
+                </div>
+                <div class="swatch">
+                  <div class="swatch-color" style="background:#e5a5a0;"></div>
+                  <div class="swatch-name">Rose poudré</div>
+                  <div class="swatch-hex">#E5A5A0</div>
+                </div>
+                <div class="swatch">
+                  <div class="swatch-color" style="background:#a67346;"></div>
+                  <div class="swatch-name">Bois de chêne</div>
+                  <div class="swatch-hex">#A67346</div>
+                </div>
+                <div class="swatch">
+                  <div class="swatch-color" style="background:#fbf7f2;"></div>
+                  <div class="swatch-name">Crème patiné</div>
+                  <div class="swatch-hex">#FBF7F2</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="media-frame" style="height: 440px;">
+              <img src="images/slide3-moodboard.jpg" alt="Moodboard rétro-moderne" />
+              <span class="media-caption">Moodboard : textures, teintes et références bistrot</span>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>01 • Concept &amp; Références</span>
+          <span>Direction Artistique</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 4 : ARCHITECTURE & MODÉLISATION 3D -->
+      <section class="slide" data-title="Architecture & Modélisation 3D">
+        <header class="slide-header">
+          <div>
+            <div class="slide-kicker">02 • Modélisation &amp; Textures</div>
+            <h2 class="slide-title">Architecture &amp; Modélisation 3D</h2>
+          </div>
+          <span class="slide-num">04 / 12</span>
+        </header>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div>
+              <ul class="clean-list">
+                <li><strong>Structure :</strong> volume architectural avec <strong>plafond nervuré</strong> rythmé et <strong>pilier mosaïque</strong> central.</li>
+                <li><strong>Mobilier principal :</strong> <strong>comptoir incurvé</strong> sur mesure et <strong>banquette</strong> d’assise intégrée.</li>
+                <li><strong>Topologie propre :</strong> maillage optimisé en quads pour des reflets sans artefacts.</li>
+              </ul>
+
+              <div style="margin-top: 24px;">
+                <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.12em; color:var(--chene); margin-bottom:8px;">Modificateurs clés</div>
+                <div class="tag-row">
+                  <span class="tag">Array</span>
+                  <span class="tag">Bevel</span>
+                  <span class="tag">Subdivision Surface</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="media-frame" style="height: 440px;">
+              <img src="images/slide4-wireframe.jpg" alt="Capture Viewport Wireframe et Solid" />
+              <span class="media-caption">Viewport Blender • Mode Solid + Wireframe</span>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>02 • Modélisation &amp; Textures</span>
+          <span>Architecture &amp; Topologie</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 5 : MODÉLISATION DES DÉTAILS & ACCESSOIRES -->
+      <section class="slide" data-title="Modélisation des Détails & Accessoires">
+        <header class="slide-header">
+          <div>
+            <div class="slide-kicker">02 • Modélisation &amp; Textures</div>
+            <h2 class="slide-title">Modélisation des Détails &amp; Accessoires</h2>
+          </div>
+          <span class="slide-num">05 / 12</span>
+        </header>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div>
+              <ul class="clean-list">
+                <li><strong>Vitrine à viennoiseries :</strong> coffret vitré avec croissants et pâtisseries modélisés.</li>
+                <li><strong>Ardoise menu :</strong> cadre mouluré fixé au mur pour l’identité bistrot.</li>
+                <li><strong>Suspensions bordeaux :</strong> abat-jour coniques laqués à géométrie lissée.</li>
+                <li><strong>Vie &amp; micro-détails :</strong> <strong>plantes</strong> en pot et <strong>tasses</strong> en céramique sur soucoupes.</li>
+              </ul>
+            </div>
+
+            <div class="media-frame" style="height: 440px;">
+              <img src="images/slide5-counter-closeup.jpg" alt="Gros plan sur le comptoir et les accessoires" />
+              <span class="media-caption">Gros plan comptoir • Vitrine, tasses &amp; suspensions</span>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>02 • Modélisation &amp; Textures</span>
+          <span>Props &amp; Habillage</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 6 : MATÉRIAUX & TEXTURING (SHADER EDITOR) -->
+      <section class="slide" data-title="Matériaux & Texturing (Shader Editor)">
+        <header class="slide-header">
+          <div>
+            <div class="slide-kicker">02 • Modélisation &amp; Textures</div>
+            <h2 class="slide-title">Matériaux &amp; Texturing (Shader Editor)</h2>
+          </div>
+          <span class="slide-num">06 / 12</span>
+        </header>
+        <div class="slide-body">
+          <div class="shader-layout">
+            <div class="shader-cards">
+              <div class="card card-accent">
+                <div class="shader-node-header">
+                  <h3>Carrelage Damier</h3>
+                  <span class="shader-pill">Principled BSDF</span>
+                </div>
+                <ul class="clean-list" style="gap:8px;">
+                  <li style="font-size:14px;">Motif <strong>Checker Texture</strong> bicolore.</li>
+                  <li style="font-size:14px;"><strong>Roughness</strong> faible (0.18) pour reflets doux.</li>
+                </ul>
+              </div>
+
+              <div class="card card-rose">
+                <div class="shader-node-header">
+                  <h3>Verre de Vitrine</h3>
+                  <span class="shader-pill">Principled BSDF</span>
+                </div>
+                <ul class="clean-list" style="gap:8px;">
+                  <li style="font-size:14px;"><strong>Transmission</strong> à 1.0 &amp; <strong>IOR</strong> 1.45.</li>
+                  <li style="font-size:14px;"><strong>Roughness</strong> 0.02 pour transparence nette.</li>
+                </ul>
+              </div>
+
+              <div class="card card-oak">
+                <div class="shader-node-header">
+                  <h3>Tressage Rotin</h3>
+                  <span class="shader-pill">Principled BSDF</span>
+                </div>
+                <ul class="clean-list" style="gap:8px;">
+                  <li style="font-size:14px;"><strong>Normal Map</strong> et relief fibré réaliste.</li>
+                  <li style="font-size:14px;">Variation <strong>Roughness</strong> organique (0.55).</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="media-frame" style="height: 290px;">
+              <img src="images/slide6-materials.jpg" alt="Aperçu des sphères de matériaux" style="object-position: center;" />
+              <span class="media-caption">Aperçu Shader Balls • Damier, Verre &amp; Rotin</span>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>02 • Modélisation &amp; Textures</span>
+          <span>Shader Editor PBR</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 7 : ÉCLAIRAGE & AMBIANCE LUMINEUSE -->
+      <section class="slide" data-title="Éclairage & Ambiance Lumineuse">
+        <header class="slide-header">
+          <div>
+            <div class="slide-kicker">03 • Éclairage &amp; Animation</div>
+            <h2 class="slide-title">Éclairage &amp; Ambiance Lumineuse</h2>
+          </div>
+          <span class="slide-num">07 / 12</span>
+        </header>
+        <div class="slide-body">
+          <div class="lighting-layout">
+            <div class="compare-grid">
+              <div class="compare-card">
+                <img src="images/slide7-before.jpg" alt="Scène non éclairée" />
+                <span class="compare-label">Avant : Scène non éclairée</span>
+              </div>
+              <div class="compare-card">
+                <img src="images/slide7-after.jpg" alt="Rendu Cycles éclairé" />
+                <span class="compare-label compare-label--after">Après : Rendu Cycles</span>
+              </div>
+            </div>
+
+            <div class="lighting-points">
+              <div class="card card-accent" style="padding:14px 18px;">
+                <h3 style="font-size:16px; margin-bottom:4px;">Suspensions chaudes</h3>
+                <p style="font-size:13px; color:var(--ink-muted);">Sources <strong>Point/Spot</strong> à 2700 K focalisées sur le comptoir.</p>
+              </div>
+              <div class="card card-oak" style="padding:14px 18px;">
+                <h3 style="font-size:16px; margin-bottom:4px;">Lumière naturelle</h3>
+                <p style="font-size:13px; color:var(--ink-muted);"><strong>Sun</strong> rasant &amp; <strong>Area Lights</strong> aux baies vitrées.</p>
+              </div>
+              <div class="card card-rose" style="padding:14px 18px;">
+                <h3 style="font-size:16px; margin-bottom:4px;">Moteur Cycles</h3>
+                <p style="font-size:13px; color:var(--ink-muted);"><strong>Path Tracing</strong> physique et illumination globale réaliste.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>03 • Éclairage &amp; Animation</span>
+          <span>Comparatif Avant / Après</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 8 : L'ANIMATION : DONNER VIE À LA SCÈNE -->
+      <section class="slide" data-title="L’Animation : Donner Vie à la Scène">
+        <header class="slide-header">
+          <div>
+            <div class="slide-kicker">03 • Éclairage &amp; Animation</div>
+            <h2 class="slide-title">L’Animation : Donner Vie à la Scène</h2>
+          </div>
+          <span class="slide-num">08 / 12</span>
+        </header>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div>
+              <ul class="clean-list">
+                <li><strong>Travelling caméra :</strong> suivi fluide le long d’une <strong>courbe Bézier</strong> (Follow Path).</li>
+                <li><strong>Balancement subtil :</strong> micro-oscillations des <strong>lampes</strong> et des <strong>plantes</strong>.</li>
+                <li><strong>Vapeur de café :</strong> volutes animées au-dessus de la tasse chaude.</li>
+                <li><strong>Graph Editor :</strong> lissage des courbes <strong>F-Curves</strong> pour des transitions naturelles.</li>
+              </ul>
+
+              <div class="graph-box">
+                <div class="graph-box-title">Graph Editor • Interpolation Bézier (Ease-In / Ease-Out)</div>
+                <svg viewBox="0 0 360 66" width="100%" height="58" aria-hidden="true">
+                  <line x1="10" y1="54" x2="350" y2="54" stroke="rgba(251,247,242,0.2)" stroke-width="1"/>
+                  <line x1="10" y1="12" x2="350" y2="12" stroke="rgba(251,247,242,0.1)" stroke-dasharray="4 4" stroke-width="1"/>
+                  <path d="M 16 54 C 110 54, 140 12, 230 12 C 285 12, 310 30, 344 18" fill="none" stroke="#e5a5a0" stroke-width="2.5"/>
+                  <circle cx="16" cy="54" r="4" fill="#8c2d38" stroke="#fbf7f2" stroke-width="1.5"/>
+                  <circle cx="230" cy="12" r="4" fill="#8c2d38" stroke="#fbf7f2" stroke-width="1.5"/>
+                  <circle cx="344" cy="18" r="4" fill="#8c2d38" stroke="#fbf7f2" stroke-width="1.5"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="media-frame" style="height: 440px;">
+              <img src="images/slide8-steaming-cup.jpg" alt="Gros plan sur la tasse de café fumante" />
+              <span class="media-caption">Gros plan animé • Vapeur &amp; profondeur de champ</span>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>03 • Éclairage &amp; Animation</span>
+          <span>Caméra &amp; Mouvements</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 9 : DÉMONSTRATION VIDÉO FINALE -->
+      <section class="slide" data-title="Démonstration Vidéo Finale">
+        <header class="slide-header">
+          <div>
+            <div class="slide-kicker">04 • Démonstration &amp; Bilan</div>
+            <h2 class="slide-title">Démonstration Vidéo Finale</h2>
+          </div>
+          <span class="slide-num">09 / 12</span>
+        </header>
+        <div class="slide-body">
+          <div class="video-showcase">
+            <img src="images/slide9-video-frame.jpg" alt="Aperçu plein écran de la démonstration vidéo finale" />
+            <div class="video-overlay">
+              <button class="play-btn" id="playDemoBtn" title="Lancer la démonstration">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="6,4 20,12 6,20"></polygon>
+                </svg>
+              </button>
+              <p id="demoStatus" style="margin-top:14px; color:var(--creme); font-size:14px; font-weight:600; letter-spacing:0.06em;">
+                Cliquez pour préparer la lecture de la séquence finale
+              </p>
+            </div>
+            <div class="video-specs">
+              <div style="font-family:var(--font-title); font-size:20px; font-weight:600;">Séquence d’animation — Coffee Shop Rétro-Moderne</div>
+              <div class="video-specs-badges">
+                <span class="spec-pill">2 min 30</span>
+                <span class="spec-pill">Full HD 1080p</span>
+                <span class="spec-pill">Cycles</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>04 • Démonstration &amp; Bilan</span>
+          <span>Rendu Final</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 10 : DIFFICULTÉS TECHNIQUES & SOLUTIONS -->
+      <section class="slide" data-title="Difficultés Techniques & Solutions">
+        <header class="slide-header">
+          <div>
+            <div class="slide-kicker">04 • Démonstration &amp; Bilan</div>
+            <h2 class="slide-title">Difficultés Techniques &amp; Solutions</h2>
+          </div>
+          <span class="slide-num">10 / 12</span>
+        </header>
+        <div class="slide-body">
+          <table class="diff-table">
+            <thead>
+              <tr>
+                <th>Problème Rencontré</th>
+                <th>Solution Appliquée</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Bruit lumineux</strong> marqué dans les zones d’ombre sous éclairage intérieur.</td>
+                <td>Activation du <strong>Denoising (OpenImageDenoise)</strong> et réglage des <strong>samples adaptatifs</strong>.</td>
+              </tr>
+              <tr>
+                <td><strong>Reflets parasites de la vitrine</strong> masquant les viennoiseries.</td>
+                <td>Ajustement de l’angle des lampes, contrôle <strong>Light Path</strong> et diminution du spéculaire.</td>
+              </tr>
+              <tr>
+                <td><strong>Temps de rendu</strong> très longs sur une animation complète en 1080p.</td>
+                <td>Limitation des <strong>Max Bounces</strong>, instanciation des objets et rendu <strong>GPU</strong>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <footer class="slide-footer">
+          <span>04 • Démonstration &amp; Bilan</span>
+          <span>Optimisation Technique</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 11 : CONCLUSION & PERSPECTIVES -->
+      <section class="slide" data-title="Conclusion & Perspectives">
+        <header class="slide-header">
+          <div>
+            <div class="slide-kicker">04 • Démonstration &amp; Bilan</div>
+            <h2 class="slide-title">Conclusion &amp; Perspectives</h2>
+          </div>
+          <span class="slide-num">11 / 12</span>
+        </header>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div style="display:flex; flex-direction:column; gap:20px;">
+              <div class="card card-accent">
+                <h3>Compétences Acquises</h3>
+                <ul class="clean-list" style="gap:10px;">
+                  <li style="font-size:15px;"><strong>Modélisation 3D</strong> architecturale et props détaillés.</li>
+                  <li style="font-size:15px;"><strong>Shaders PBR</strong> procéduraux sous Shader Editor.</li>
+                  <li style="font-size:15px;"><strong>Éclairage Cycles</strong> et animation caméra fluide.</li>
+                </ul>
+              </div>
+
+              <div class="card card-oak">
+                <h3>Perspectives d’Évolution</h3>
+                <ul class="clean-list" style="gap:10px;">
+                  <li style="font-size:15px;">Ajout d’un <strong>barista animé</strong> derrière le comptoir.</li>
+                  <li style="font-size:15px;">Création d’un <strong>cycle jour/nuit</strong> dynamique.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="media-frame" style="height: 440px;">
+              <img src="images/slide11-alt-angle.jpg" alt="Rendu sous un angle alternatif" />
+              <span class="media-caption">Vue alternative depuis l’arrière du comptoir</span>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>04 • Démonstration &amp; Bilan</span>
+          <span>Bilan &amp; Suites</span>
+        </footer>
+      </section>
+
+      <!-- SLIDE 12 : REMERCIEMENTS & QUESTIONS -->
+      <section class="slide slide--dark" data-title="Remerciements & Questions">
+        <div class="slide-body">
+          <div class="closing-center">
+            <span class="hero-badge" style="margin-bottom:0;">Soutenance Mini-Projet Blender 3D</span>
+            <div class="closing-ornament"></div>
+            <h2 class="closing-title">Merci pour votre attention</h2>
+            <p class="closing-sub">Coffee Shop Rétro-Moderne</p>
+            <div class="closing-prompt">Avez-vous des questions ?</div>
+          </div>
+        </div>
+        <footer class="slide-footer">
+          <span>Dareen Mrabti • Encadrant : Ahmed Zaghdoud • 2026-2027</span>
+          <span>12 / 12</span>
+        </footer>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Contrôles de navigation -->
+  <nav class="nav-controls" aria-label="Navigation des diapositives">
+    <button class="nav-btn" id="prevBtn" title="Diapositive précédente (Flèche gauche)">← Préc.</button>
+    <span class="nav-counter" id="slideCounter">01 / 12</span>
+    <button class="nav-btn" id="nextBtn" title="Diapositive suivante (Flèche droite)">Suiv. →</button>
+    <span class="nav-divider"></span>
+    <button class="nav-btn" id="overviewBtn" title="Vue d'ensemble (Touche G)">Grille</button>
+    <button class="nav-btn" id="fullscreenBtn" title="Plein écran (Touche F)">Plein écran</button>
+    <button class="nav-btn" id="printBtn" title="Exporter en PDF / Imprimer">PDF</button>
+  </nav>
+
+  <!-- Vue d'ensemble des 12 diapositives -->
+  <div class="overview-modal" id="overviewModal">
+    <div class="overview-header">
+      <h2 style="font-family:var(--font-title); font-size:26px;">Vue d’ensemble — 12 Diapositives</h2>
+      <button class="nav-btn" id="closeOverviewBtn" style="border:1px solid rgba(251,247,242,0.3);">Fermer (Échap)</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

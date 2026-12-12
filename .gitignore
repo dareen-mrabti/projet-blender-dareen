@@ -1,0 +1,7 @@
+# Blender backup files
+*.blend1
+*.blend2
+
+# OS
+.DS_Store
+Thumbs.db
